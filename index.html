@@ -4,15 +4,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Anirudh Kolluru — Purdue Mechanical Engineering senior specializing in controls, robotics, and machine learning. Explore experience, projects, and resume.">
+  <meta name="description" content="Anirudh Kolluru: Purdue Mechanical Engineering graduate and incoming Georgia Tech Electrical Engineering Master’s student focused on controls, robotics, and machine learning.">
   <meta name="theme-color" content="#171717">
-  <title>Anirudh Kolluru | Mechanical &amp; Controls Engineer</title>
+  <title>Anirudh Kolluru | Controls &amp; Robotics Engineer</title>
 
   <!-- Open Graph (for LinkedIn / social previews) -->
-  <meta property="og:title" content="Anirudh Kolluru | Mechanical &amp; Controls Engineer">
-  <meta property="og:description" content="Purdue ME senior focused on controls, robotics, and machine learning.">
+  <meta property="og:title" content="Anirudh Kolluru | Controls &amp; Robotics Engineer">
+  <meta property="og:description" content="Purdue ME graduate, incoming Georgia Tech EE Master’s student. Controls, robotics, and machine learning.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="images/profile.jpeg">
+  <meta property="og:image" content="https://anirudhkolluru.github.io/images/profile.jpeg">
 
   <!-- Preconnect speeds up the font handshake before the CSS even asks for it -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -21,9 +21,17 @@
   <!-- Only the weights actually used (400/700/900). Montserrat was never
        referenced anywhere in styles.css and was silently costing 18 font
        files on every load — cut entirely. -->
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700;900&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" type="text/css" href="styles.css">
+  <script>
+    (function () {
+      var t;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (!t) t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
   <link rel="icon" type="image/x-icon" href="images/favicon.ico">
 
   <!-- The hero photo is the Largest Contentful Paint element: tell the
@@ -35,41 +43,42 @@
 <body>
 
   <!-- ===================== Header / Landing ===================== -->
-  <header class="header">
-    <img class="image-header" src="images/header-image1.jpg" alt="California Redwoods" fetchpriority="high" decoding="async">
-
-    <div class="header-text-btn">
-      <a href="#Introduction"><button class="nav-btn" type="button">About Me</button></a>
-      <a href="#Education"><button class="nav-btn" type="button">Education</button></a>
-      <a href="#Experience"><button class="nav-btn" type="button">Experience</button></a>
-      <a href="#Projects"><button class="nav-btn" type="button">Projects</button></a>
+  <nav class="topbar" aria-label="Main">
+    <a class="brand" href="#top">Anirudh Kolluru</a>
+    <div class="nav-links">
+      <a href="#Introduction">About</a>
+      <a href="#Education">Education</a>
+      <a href="#Experience">Experience</a>
+      <a href="#Projects">Projects</a>
+      <a href="#Contact">Contact</a>
     </div>
+    <button id="theme-toggle" class="theme-toggle" type="button">Light mode</button>
+  </nav>
 
-    <div class="header-text-center-btn">
-      <button class="nav-btn nav-btn-resume" type="button" data-modal="modal-resume">Resume</button>
-      <a href="#Introduction" aria-label="Scroll to About Me">
-        <button class="down-vector" type="button">
-          <img src="images/down-vector.png" width="50" height="50" alt="" decoding="async">
-        </button>
+  <header class="header" id="top">
+    <img class="image-header" src="images/header-image1.jpg" alt="California redwoods" fetchpriority="high" decoding="async">
+    <h1 class="hero-title" aria-label="Hi, my name is Anirudh Kolluru">
+      <span id="type-intro"></span><span id="type-name"></span><span class="cursor" aria-hidden="true">|</span>
+    </h1>
+    <div class="hero-bottom">
+      <button class="btn btn-primary" type="button" data-modal="modal-resume">Resume</button>
+      <a class="scroll-down" href="#Introduction" aria-label="Scroll to About">
+        <img src="images/down-vector.png" width="50" height="50" alt="">
       </a>
     </div>
-
-    <h1 class="header-text-center">
-      <span id="typewriter-text"></span><span class="cursor" aria-hidden="true">|</span>
-    </h1>
   </header>
 
   <!-- Resume modal: reuses the .modal system below, sized up for readable PDF viewing -->
   <div id="modal-resume" class="modal modal-resume" role="dialog" aria-modal="true" aria-label="Resume preview">
     <div class="modal-content resume-modal-content">
-      <span class="close" data-close>&times;</span>
+      <button type="button" class="close" data-close aria-label="Close">&times;</button>
       <h2>Resume</h2>
       <iframe class="resume-frame" src="Resources/AnirudhKolluru2026.pdf" title="Anirudh Kolluru's resume"></iframe>
       <p class="resume-fallback">
-        If the preview doesn't load, <a href="Resources/AnirudhKolluru2026.pdf" target="_blank" rel="noopener noreferrer">open it in a new tab</a> instead.
+        If the preview doesn't load, <a href="Resources/AnirudhKolluru2027.pdf" target="_blank" rel="noopener noreferrer">open it in a new tab</a> instead.
       </p>
       <div class="resume-actions">
-        <a class="nav-btn nav-btn-resume" href="Resources/AnirudhKolluru2026.pdf" download="AnirudhKolluru_Resume.pdf">Download PDF</a>
+        <a class="btn btn-primary" href="Resources/AnirudhKolluru2027.pdf" download="AnirudhKolluru_Resume.pdf">Download PDF</a>
       </div>
     </div>
   </div>
@@ -78,34 +87,40 @@
 
   <!-- ===================== Introduction ===================== -->
   <section class="introduction" id="Introduction">
-    <div class="intro-inner">
-      <h1 class="section-title">Introduction</h1>
-      <div class="about">
-        <a href="https://open.spotify.com/playlist/1Pzv9muWOFnFUCqq2UfzbR?si=ebc9fb2edff943b4" target="_blank" rel="noopener noreferrer" class="profile-picture-link">
-          <img class="profile-picture" src="images/profile.jpeg" alt="Portrait of Anirudh Kolluru" width="350" height="350" loading="lazy" decoding="async">
-        </a>
-        <p class="bio">
-          I'm Anirudh (Ani), a senior at Purdue University majoring in Mechanical Engineering with a minor in
-          Business Economics. I'm from the Bay Area, and I'm currently applying to Electrical Engineering master's
-          programs focused on <strong>controls, robotics, and machine learning</strong>. In my free time I love to
-          cook, play/listen to music, and explore the outdoors. Feel free to reach out - I'd love to talk to you!
-          <br><br>
-          <span class="fine-print">P.S. Click my photo for a playlist of my favorite music.</span>
-        </p>
-      </div>
+    <h2 class="section-title">About</h2>
+    <div class="about">
+      <a class="photo-link" href="https://open.spotify.com/playlist/1Pzv9muWOFnFUCqq2UfzbR?si=ebc9fb2edff943b4" target="_blank" rel="noopener noreferrer" aria-label="Open my Spotify playlist">
+        <img class="profile-picture" src="images/profile.jpeg" alt="Portrait of Anirudh Kolluru" width="240" height="240" loading="lazy" decoding="async">
+      </a>
+      <p class="bio">
+        I’m Anirudh, a mechanical engineer from the Bay Area. I’m a certified Engineer in Training (EIT), graduated from Purdue University with a
+        minor in Business Economics, and I’m a Master’s Student in Electrical Engineering at Georgia Tech
+        focused on <strong>controls, robotics, and machine learning</strong>. My long-term goal is to work on
+        humanoid robotics and physical AI.
+        <br><br><span class="fine-print">P.S. Click my photo for a playlist of my favorite music.</span>
+      </p>
     </div>
   </section>
 
   <!-- ===================== Education ===================== -->
   <section class="Education" id="Education">
-    <h1 class="section-title">Education</h1>
+    <h2 class="section-title">Education</h2>
 
-    <p class="edu-intro">
-      I'm a Senior at <span class="accent">Purdue University</span> studying Mechanical Engineering, graduating in
-      December 2026. I'm an Undergraduate Research Fellow in the
-      <span class="accent">Manufacturing for Extremes Lab</span> in the School of Nuclear Engineering under
-      Dr. Xiaoyuan Lou, and I'm currently conducting a Senior Design Project with 4 others.
-    </p>
+    <div class="edu-list">
+      <article>
+        <h3>Georgia Institute of Technology</h3>
+        <p>Master’s, Electrical Engineering (incoming). Focus: controls, robotics, and machine learning.</p>
+      </article>
+      <article>
+        <h3>Purdue University</h3>
+        <p>B.S. Mechanical Engineering, minor in Business Economics. Graduated December 2026.</p>
+        <p>Undergraduate Research Fellow in the Manufacturing for Extremes Lab under Dr. Xiaoyuan Lou. Senior design: NASA Phase VI EVA glove mechanical simulator, Malott Innovation Award finalist.</p>
+      </article>
+      <article>
+        <h3>Certification</h3>
+        <p>Engineer in Training (EIT). Passed the Fundamentals of Engineering (FE) Mechanical exam.</p>
+      </article>
+    </div>
 
     <div class="coursework">
       <h2 class="subsection-title">Relevant Coursework</h2>
@@ -181,8 +196,6 @@
             <li>ECON251 Microeconomics</li>
             <li>SCLA102 Critical Thinking and Communication II</li>
             <li>SCLA101 Critical Thinking and Communication I</li>
-            <li>FS470 Wine Appreciation</li>
-            <li>MUS161 Intro to Piano</li>
           </ul>
         </div>
       </div>
@@ -191,7 +204,7 @@
 
   <!-- ===================== Experience ===================== -->
   <section class="Experience" id="Experience">
-    <h1 class="section-title">Experience</h1>
+    <h2 class="section-title">Experience</h2>
 
     <div class="job">
       <h3>Gas Engineering Intern</h3>
@@ -203,7 +216,7 @@
     <div class="job">
       <h3>Undergraduate Research Fellow</h3>
       <h4>Manufacturing for Extremes Lab (ManuEx), Purdue School of Nuclear Engineering</h4>
-      <p>Lead experiments with Dr. Xiaoyuan Lou to identify optimal strategies for extreme-environment material fabrication.</p>
+      <p>Led experiments with Dr. Xiaoyuan Lou to identify optimal strategies for extreme-environment material fabrication.</p>
       <p>Designed and built a materials grip to test sub-ASTM-standard dogbone specimens in Inconel 625 at temperatures up to 650°C.</p>
     </div>
 
@@ -253,7 +266,21 @@
 
   <!-- ===================== Projects ===================== -->
   <section class="Projects" id="Projects">
-    <h1 class="section-title">Projects</h1>
+    <h2 class="section-title">Projects</h2>
+    <div class="project-grid">
+    <div class="project" data-modal="modal-glove" tabindex="0" role="button" aria-haspopup="dialog">
+      <h3>NASA Phase VI EVA Glove Simulator</h3>
+      <p>Senior design project and Malott Innovation Award finalist.</p>
+    </div>
+    <div id="modal-glove" class="modal" role="dialog" aria-modal="true" aria-label="NASA Phase VI EVA Glove Simulator">
+      <div class="modal-content">
+        <button type="button" class="close" data-close aria-label="Close">&times;</button>
+        <h2>NASA Phase VI EVA Glove Simulator</h2>
+        <p>For my senior design project, I developed a mechanical simulator of the NASA Phase VI EVA glove. It accurately emulates how the real glove feels, so astronauts can train with it before going into space.</p>
+        <p>Recognized as a Malott Innovation Award finalist, part of Purdue Mechanical Engineering’s senior design competition.</p>
+      </div>
+    </div>
+
 
     <div class="project" data-modal="modal-arm" tabindex="0" role="button" aria-haspopup="dialog">
       <h3>Vision-Controlled Robotic Arm</h3>
@@ -261,7 +288,7 @@
     </div>
     <div id="modal-arm" class="modal" role="dialog" aria-modal="true">
       <div class="modal-content">
-        <span class="close" data-close>&times;</span>
+        <button type="button" class="close" data-close aria-label="Close">&times;</button>
         <h2>Vision-Controlled Robotic Arm</h2>
         <img src="images/RoboticArm.png" alt="Robotic arm hardware" loading="lazy" decoding="async">
         <p>Built a robotic arm controlled by real-time hand tracking using OpenCV and MediaPipe, with an LQR
@@ -272,33 +299,29 @@
 
     <div class="project" data-modal="modal-kalman" tabindex="0" role="button" aria-haspopup="dialog">
       <h3>Kalman Filter for F1 Telemetry Tracking</h3>
-      <p>Injected Gaussian Noise into Telemetry data and Used Kalman Filter to decode real time track dynamics.</p>
+      <p>Recovering real-time track dynamics from noisy telemetry with a linear Kalman filter.</p>
     </div>
     <div id="modal-kalman" class="modal" role="dialog" aria-modal="true">
       <div class="modal-content">
-        <span class="close" data-close>&times;</span>
+        <button type="button" class="close" data-close aria-label="Close">&times;</button>
         <h2>Kalman Filter for F1 Telemetry Tracking</h2>
         <video src="images/KalmanFilter.mov" controls preload="none" playsinline poster="images/KalmanFilterPoster.png">
           Your browser doesn't support embedded video. <a href="images/KalmanFilter.mov">Download the clip</a> instead.
         </video>
-        <p>Built Linear Kalman Filter. Using fastF1 API data I was able to take the fastest lap telemetry data. 
-          From here I injected Gaussian Noise into the system and developed a linear Kalman Filter to decode the system
-          and compared it to the actual telemetry data to view algorithm cleanup.</p>
+        <p>Took fastest-lap telemetry from the FastF1 API, added Gaussian noise, and built a linear Kalman filter to recover the signal. Compared the estimate against the original data to evaluate the cleanup.</p>
       </div>
     </div>
 
     <div class="project" data-modal="modal-der" tabindex="0" role="button" aria-haspopup="dialog">
       <h3>Optimal Solar Farm Array Placement</h3>
-      <p>ML Framework to Optimize Solar Farm Array Placement.</p>
+      <p>A machine learning framework for siting solar farm arrays.</p>
     </div>
     <div id="modal-der" class="modal" role="dialog" aria-modal="true">
       <div class="modal-content">
-        <span class="close" data-close>&times;</span>
+        <button type="button" class="close" data-close aria-label="Close">&times;</button>
         <h2>Optimal Solar Farm Array Placement</h2>
         <img src="images/DERFarm.png" alt="Framework Output" loading="lazy" decoding="async">
-        <p>Developed an optimized Machine Learning Framwork that can utilize any google earth link to determine
-          the optimal location for a solar farm. Utilizes NASA EIA data to produce bounding box of optimal farm
-          location. Adjustable parameters were also implemented with ROI calculator shown.</p>
+        <p>Developed a machine learning framework that takes a Google Earth link and recommends a solar farm location, drawing on NASA and EIA data to produce a bounding box, with adjustable parameters and an ROI calculator.</p>
       </div>
     </div>
 
@@ -308,7 +331,7 @@
     </div>
     <div id="modal-pid" class="modal" role="dialog" aria-modal="true">
       <div class="modal-content">
-        <span class="close" data-close>&times;</span>
+        <button type="button" class="close" data-close aria-label="Close">&times;</button>
         <h2>PID Autotuner</h2>
         <img src="images/PIDAutotuner.png" alt="PID autotuner plot" loading="lazy" decoding="async">
         <p>Built a Python PID autotuner that uses Differential Evolution (via SciPy) to search for controller gains
@@ -323,7 +346,7 @@
     </div>
     <div id="modal-alloy" class="modal" role="dialog" aria-modal="true">
       <div class="modal-content">
-        <span class="close" data-close>&times;</span>
+        <button type="button" class="close" data-close aria-label="Close">&times;</button>
         <h2>3D-Printed Alloy Testing</h2>
         <img src="images/DogboneTest.png" alt="3D printed alloy dogbone specimen" loading="lazy" decoding="async">
         <p>Ran tensile stress-strain analysis on 3D-printed dogbone samples using a universal testing machine,
@@ -338,7 +361,7 @@
     </div>
     <div id="modal-noise" class="modal" role="dialog" aria-modal="true">
       <div class="modal-content">
-        <span class="close" data-close>&times;</span>
+        <button type="button" class="close" data-close aria-label="Close">&times;</button>
         <h2>Noise Reduction Algorithm</h2>
         <img src="images/NoiseRedux.png" alt="Noise reduction algorithm output" loading="lazy" decoding="async">
         <p>Developed an algorithm that fills gaps in experimental data, mitigates measurement error, and smooths
@@ -353,7 +376,7 @@
     </div>
     <div id="modal-heli" class="modal" role="dialog" aria-modal="true">
       <div class="modal-content">
-        <span class="close" data-close>&times;</span>
+        <button type="button" class="close" data-close aria-label="Close">&times;</button>
         <h2>3D-Printed RC Helicopter</h2>
         <img src="images/Helicopter.png" alt="Helicopter taking flight" loading="lazy" decoding="async">
         <p>With my roommate, restored a Chinook RC helicopter that had sat dead for over 17 years: resoldered the
@@ -368,9 +391,9 @@
     </div>
     <div id="modal-eq" class="modal" role="dialog" aria-modal="true">
       <div class="modal-content">
-        <span class="close" data-close>&times;</span>
+        <button type="button" class="close" data-close aria-label="Close">&times;</button>
         <h2>Audio Equalizer Circuit</h2>
-        <video src="images/AudioEq.MOV" controls preload="none" playsinline poster="images/AudioEqPoster.png">
+        <video src="images/AudioEq.MOV" controls preload="metadata" playsinline>
           Your browser doesn't support embedded video. <a href="images/AudioEq.MOV">Download the clip</a> instead.
         </video>
         <p>Built a three-band audio equalizer split into independent bandpass filters, each resistively controlled
@@ -380,25 +403,25 @@
     </div>
 
     <div class="project" data-modal="modal-site" tabindex="0" role="button" aria-haspopup="dialog">
-      <h3>Personal Website Creation</h3>
-      <p>Built my own website using HTML and CSS.</p>
+      <h3>Portfolio Website</h3>
+      <p>This site, built with HTML, CSS, and JavaScript.</p>
     </div>
     <div id="modal-site" class="modal" role="dialog" aria-modal="true">
       <div class="modal-content">
-        <span class="close" data-close>&times;</span>
-        <h2>Personal Website Creation</h2>
+        <button type="button" class="close" data-close aria-label="Close">&times;</button>
+        <h2>Portfolio Website</h2>
         <img src="images/WebsiteImage.png" alt="Website Backend" loading="lazy" decoding="async">
-        <p>After gaining access to a student domain through Purdue I was able to build this website 
-          you are currently on using HTML and CSS.</p>
+        <p>Designed and built this portfolio with HTML, CSS, and JavaScript, including light and dark themes, and deployed it with GitHub Pages.</p>
       </div>
     </div>
-</section>
+</div>
+  </section>
 
   <!-- ===================== Contact / Social ===================== -->
-  <footer>
+  <footer id="Contact">
     <div class="Links">
-      <h1 class="section-title">Get in Touch</h1>
-      <p>Feel free to reach out through any of the links below, or email me directly at kollurua@purdue.edu.</p>
+      <h2 class="section-title">Get in Touch</h2>
+      <p>Feel free to reach out through any of the links below, or email me at kolluruanirudh@gmail.com.</p>
     </div>
     <div class="social-links">
       <a href="https://www.linkedin.com/in/anirudh-kolluru" target="_blank" rel="noopener noreferrer" class="socialmedia" aria-label="LinkedIn">
@@ -414,21 +437,42 @@
   </footer>
 
   <script>
-    // Typewriter: start on DOMContentLoaded instead of window.onload so it
-    // doesn't wait on the hero image / fonts to finish loading first.
-    document.addEventListener('DOMContentLoaded', () => {
-      const text = "Hi, my name is Anirudh Kolluru...";
-      const target = document.getElementById('typewriter-text');
-      const speed = 50;
-      let i = 0;
-      (function typeWriter() {
-        if (i < text.length) {
-          target.textContent += text.charAt(i);
-          i++;
-          setTimeout(typeWriter, speed);
-        }
+    // Typewriter
+    const parts = [['type-intro', 'Hi, my name is '], ['type-name', 'Anirudh Kolluru']];
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      parts.forEach(([id, t]) => document.getElementById(id).textContent = t);
+    } else {
+      let p = 0, i = 0;
+      (function type() {
+        if (p >= parts.length) return;
+        const [id, t] = parts[p];
+        document.getElementById(id).textContent = t.slice(0, ++i);
+        if (i === t.length) { p++; i = 0; }
+        setTimeout(type, 60);
       })();
+    }
+
+    // Top bar is see-through over the redwoods, solid once scrolled
+    const bar = document.querySelector('.topbar');
+    const paintBar = () => bar.classList.toggle('solid', window.scrollY > window.innerHeight - 80);
+    window.addEventListener('scroll', paintBar, { passive: true });
+    paintBar();
+
+    // Light / dark switch
+    const root = document.documentElement;
+    const toggle = document.getElementById('theme-toggle');
+    const label = () => toggle.textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode';
+    label();
+    toggle.addEventListener('click', () => {
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+      label();
     });
+
+    const closeModal = (m) => {
+      m.classList.remove('is-open');
+      m.querySelectorAll('video').forEach(v => v.pause());
+    };
 
     // Modals: single delegated listener instead of an inline onclick per
     // card, plus Escape-to-close and click-outside-to-close.
@@ -439,21 +483,22 @@
         return;
       }
       if (e.target.matches('[data-close]')) {
-        e.target.closest('.modal').classList.remove('is-open');
+        closeModal(e.target.closest('.modal'));
         return;
       }
       if (e.target.classList.contains('modal')) {
-        e.target.classList.remove('is-open');
+        closeModal(e.target);
       }
     });
 
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        document.querySelectorAll('.modal.is-open').forEach(m => m.classList.remove('is-open'));
+        document.querySelectorAll('.modal.is-open').forEach(closeModal);
       }
     });
 
     document.querySelectorAll('[data-modal]').forEach(card => {
+      if (card.tagName === 'BUTTON') return;
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
