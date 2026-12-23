@@ -175,7 +175,7 @@ footer { width: min(1000px, 100% - 40px); margin: 0 auto; padding: 56px 0; }
 .social-links { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 20px; }
 .socialmedia { color: var(--text); }
 .socialmedia:hover { color: var(--accent); }
-.icon { width: 40px; height: 40px; background-color: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
+.icon { display: block; width: 40px; height: 40px; background-color: currentColor; -webkit-mask: center / contain no-repeat; mask: center / contain no-repeat; }
 
 @media (max-width: 700px) {
   .topbar { position: absolute; justify-content: center; }
